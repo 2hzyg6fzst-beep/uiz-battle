@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101126">
+  <title>Quiz Battle</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header><div class="brand"><span class="brand-icon">Q</span><div><b>QUIZ BATTLE</b><small>THINK FAST. WIN BIG.</small></div></div><span class="live"><i></i> LIVE</span></header>
+    <section id="home" class="screen">
+      <div class="hero"><div class="eyebrow">REAL-TIME MULTIPLAYER</div><h1>Challenge<br><em>your friends.</em></h1><p>One room. Ten questions. One champion.</p><div class="hero-art">⚡</div></div>
+      <label>Your player name</label><input id="playerName" maxlength="20" placeholder="Enter your name">
+      <button id="createBtn" class="primary">Create a room <span>→</span></button>
+      <div class="or"><span></span> OR JOIN FRIENDS <span></span></div>
+      <div class="join-row"><input id="roomCode" maxlength="5" placeholder="ROOM CODE"><button id="joinBtn" class="secondary">Join</button></div>
+      <p class="hint">Up to 8 players · Free to play</p>
+    </section>
+    <section id="lobby" class="screen hidden">
+      <div class="eyebrow">WAITING ROOM</div><h2>You're in the arena.</h2><p class="muted">Share this code with your friends</p>
+      <button id="copyCode" class="code-card"><span id="codeText">-----</span><small>TAP TO COPY</small></button>
+      <div class="player-head"><b>PLAYERS</b><span id="playerCount">1/8</span></div><div id="players" class="players"></div>
+      <button id="startBtn" class="primary" disabled>Waiting for players…</button>
+      <p class="hint">The host can start when at least 2 players join.</p>
+    </section>
+    <section id="game" class="screen hidden">
+      <div class="game-top"><span id="questionCount">QUESTION 1/10</span><span class="timer" id="timer">15</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <h2 id="questionText">Question goes here</h2>
+      <div id="options" class="options"></div>
+      <p id="answerStatus" class="muted center">Choose your answer</p>
+      <div class="mini-board"><b>LIVE SCORES</b><div id="miniScores"></div></div>
+    </section>
+    <section id="results" class="screen hidden">
+      <div class="trophy">🏆</div><div class="eyebrow">GAME COMPLETE</div><h1>Battle <em>results</em></h1><p class="muted">Here are the final standings.</p>
+      <div id="finalBoard" class="final-board"></div>
+      <button id="playAgain" class="primary">Back to home</button>
+    </section>
+    <div id="toast" class="toast"></div>
+  </main>
+  <script src="/app.js"></script>
+</body></html>
